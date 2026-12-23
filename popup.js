@@ -12,7 +12,7 @@ async function renderSaved(){
   }
   return titles;
 }
-document.querySelectorAll('[name=mode]').forEach(input=>input.onchange=()=>{$('hint').textContent=input.value==='permanent'?'Applies to this exact URL. Brave will ask for access to this site.':'Stays on reload. Ends when you change URL or close Brave.';});
+document.querySelectorAll('[name=mode]').forEach(input=>input.onchange=()=>{$('hint').textContent=input.value==='permanent'?'Applies to this exact URL. Your browser will ask for access to this site.':'Stays on reload. Ends when you change URL or close your browser.';});
 $('form').onsubmit=async event=>{
   event.preventDefault();const title=$('title').value.trim();if(!title){status('Enter a title first.',true);return;}
   const permanent=document.querySelector('[name=mode]:checked').value==='permanent';
@@ -28,6 +28,7 @@ $('review-link').onclick=()=>{$('review').hidden=true;};
   if(!tab?.url || !/^https?:/.test(tab.url)){ $('title').disabled=true;$('save').disabled=true;$('reset').disabled=true;status('Open a normal website to rename its tab. Browser pages and built-in PDF tabs are unsupported.',true);return; }
   $('site').textContent=tab.url;$('site').title=tab.url;$('title').value=titles[tab.url]||tab.title||'';
   if(titles[tab.url])document.querySelector('[value=permanent]').checked=true;
+    document.querySelector('[name=mode]:checked').onchange();
   $('title').focus();$('title').select();
   // Only a deliberate popup visit can show the one-time invitation. Never
   // interrupt a rename, open a tab automatically, or affect core error messages.
